@@ -1,0 +1,48 @@
+/* BİLMAT web — Tailwind girdi dosyası.
+   assets/css/site.css bu dosyadan üretilir (bkz. arac/css-uret.cjs ve OKUBENI.md).
+   Doğrudan site.css'i değil, bu dosyayı ve index.html'deki sınıfları düzenleyin. */
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  ::selection { background: #e0e7ff; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .sekme {
+    @apply whitespace-nowrap rounded-xl px-4 py-2.5 text-[15px] font-semibold text-slate-600 transition hover:text-[#0F172A];
+  }
+  .sekme[aria-selected="true"] {
+    @apply bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20;
+  }
+  .panel-baslik { @apply text-2xl font-bold tracking-tight text-[#0F172A]; }
+  .panel-metin { @apply mt-3 text-[17px] leading-relaxed text-slate-600; }
+  .ekran {
+    @apply relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10 transition hover:shadow-2xl;
+  }
+  .ekran img { @apply block h-auto w-full rounded-xl; }
+  .ekran::after {
+    content: "⤢  Büyüt";
+    @apply pointer-events-none absolute right-3 bottom-3 rounded-lg bg-[#0F172A]/80 px-2.5 py-1 text-xs font-semibold text-white;
+  }
+  .adim {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-indigo-700 ring-1 ring-indigo-200;
+  }
+  .sss { @apply rounded-2xl border border-slate-200 bg-white shadow-sm transition open:border-indigo-200 open:shadow-md; }
+  .sss summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[17px] font-semibold text-[#0F172A] sm:px-6;
+  }
+  .sss summary::-webkit-details-marker { display: none; }
+  .sss summary::after {
+    content: "";
+    @apply h-5 w-5 shrink-0 bg-no-repeat transition-transform duration-200;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  .sss[open] summary::after { @apply rotate-180; }
+  .sss > div { @apply px-5 pb-5 text-[16px] leading-relaxed text-slate-600 sm:px-6; }
+}

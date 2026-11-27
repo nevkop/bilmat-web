@@ -10,14 +10,18 @@ bilmat-web/
 ├─ .nojekyll                  GitHub Pages dosyaları olduğu gibi yayınlasın
 ├─ assets/
 │  ├─ css/site.css            Tailwind'den üretilmiş CSS (elle düzenlemeyin)
-│  ├─ js/main.js              Menü, sekmeler, büyütme, video, kopyala; son sürümü GitHub'dan okur
+│  ├─ js/main.js              Menü, sekmeler, büyütme, video, kopyala; son sürümleri GitHub'dan okur
+│  ├─ surumler.json           Sürüm bilgisi ve notlarının yedeği (GitHub'a ulaşılamazsa kullanılır)
+│  ├─ kilavuz/                Kullanım kılavuzu PDF'i
 │  ├─ img/                    Logo, simge, paylaşım görseli (paylasim.jpg)
 │  │  └─ ekranlar/            Program ekran görüntüleri (sahte isimli demo veriden)
 │  ├─ img/kapak/              Video kapak görselleri
 │  └─ video/                  Tanıtım videoları (yalnız oynatınca yüklenir; her biri 100 MB GitHub sınırının altında)
 └─ arac/                      Yalnız geliştirme içindir (yayına gerekmez)
    ├─ tailwind-girdi.css      Özel bileşen stilleri (sekme, SSS, ekran kartı…)
-   └─ css-uret.cjs            site.css'i yeniden üretir
+   ├─ css-uret.cjs            site.css'i yeniden üretir
+   ├─ surum-yedek.py          assets/surumler.json yedeğini yeniler
+   └─ alan-adi.py             Sitenin adresini (alan adını) değiştirir
 ```
 
 ## Bilgisayarda önizleme
@@ -32,7 +36,16 @@ Tarayıcıda `http://localhost:8765` adresini açın. (index.html'e çift tıkla
 
 ## Yeni sürüm çıkınca
 
-Bir şey yapmanız gerekmez. Sayfa her açılışta `nevkop/bilmat-surumler` deposundaki **Latest** sürümü GitHub'dan okur; sürüm numarası, dosya boyutu ve indirme bağlantısı kendiliğinden güncellenir. GitHub'a ulaşılamazsa `assets/js/main.js` başındaki yedek değerler (`SURUM`, `BOYUT`) gösterilir; arada bir bunları da güncellemek iyi olur.
+Bir şey yapmanız gerekmez. Sayfa her açılışta `nevkop/bilmat-surumler` deposundaki son sürümleri GitHub'dan okur:
+
+- sürüm numarası, dosya boyutu ve indirme bağlantısı kendiliğinden güncellenir;
+- **Neler yeni?** bölümünde son 4 sürümün notları gösterilir. Notlar, sürüm sayfasına yazılan metindir (`## Yeni`, `## İyileştirme`, `## Düzeltme` başlıkları ve `- ` ile başlayan maddeler; `**kalın**` desteklenir).
+
+GitHub'a ulaşılamazsa `assets/surumler.json` yedeği kullanılır; o da okunamazsa indirme kutusunda `assets/js/main.js` başındaki `SURUM`/`BOYUT` değerleri görünür ve "Neler yeni?" bölümü gizlenir. Yedeği arada bir yenilemek iyi olur:
+
+```powershell
+python arac\surum-yedek.py
+```
 
 ## Tasarımı değiştirdikten sonra CSS'i yeniden üretme
 
@@ -63,9 +76,23 @@ Bir şey yapmanız gerekmez. Sayfa her açılışta `nevkop/bilmat-surumler` dep
 2. Framework Preset: **Other**, Build Command boş, Output Directory boş (kök) → **Deploy**.
 3. Site `https://bilmat-web.vercel.app` gibi bir adreste açılır; her `git push` sonrası kendiliğinden güncellenir.
 
-## WhatsApp önizlemesi
+## Kendi alan adına geçiş (ör. www.bilmat.com.tr)
 
-`index.html` başındaki `og:image`, `og:url` ve `canonical` satırları `https://nevkop.github.io/bilmat-web/` adresine göre yazıldı. Site başka bir adrese (ör. Vercel ya da kendi alan adınız) taşınırsa bu üç satırı yeni adresle güncelleyin.
+Sayfadaki bütün bağlantılar görelidir; site hangi adreste açılırsa açılsın çalışır. Tam adres yalnız WhatsApp/sosyal medya önizlemesi için gereken üç satırda (`canonical`, `og:url`, `og:image`) bulunur.
+
+1. Alan adını aldığınız firmanın DNS panelinde:
+   - `www` için **CNAME** kaydı: `nevkop.github.io`
+   - Kök alan (`bilmat.com.tr`) için dört **A** kaydı: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+2. GitHub'da `bilmat-web` deposu → **Settings → Pages → Custom domain** kutusuna `www.bilmat.com.tr` yazıp **Save**. GitHub depoya bir `CNAME` dosyası ekler; sonra yerelde `git pull` yapın.
+3. DNS oturunca (birkaç dakika–birkaç saat) aynı sayfada **Enforce HTTPS** kutusunu işaretleyin.
+4. Önizleme adreslerini yeni adrese çevirip gönderin:
+   ```powershell
+   python arac\alan-adi.py https://www.bilmat.com.tr/
+   git commit -am "Alan adı: www.bilmat.com.tr"
+   git push
+   ```
+
+Eski `nevkop.github.io/bilmat-web/` adresi GitHub tarafından yeni adrese kendiliğinden yönlendirilir; daha önce paylaşılan bağlantılar çalışmaya devam eder. Sürüm bilgisi ve "Neler yeni?" GitHub API'sinden okunduğu için alan adı değişikliğinden etkilenmez.
 
 ## Notlar
 

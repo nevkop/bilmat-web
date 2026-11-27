@@ -2,16 +2,21 @@
 (function () {
   'use strict';
 
-  /* ---- Sürüm bilgisi ----
-     Sayfa açılınca son sürüm GitHub'dan (nevkop/bilmat-surumler, "Latest") okunur.
-     Okunamazsa (internet yok / GitHub sınırı) aşağıdaki yedek değerler kalır. */
+  /* ---- Sürüm bilgisi ve "Neler yeni?" ----
+     Sayfa açılınca son sürümler GitHub'dan (nevkop/bilmat-surumler) okunur: indirme bağlantısı,
+     sürüm numarası, boyut ve sürüm notları kendiliğinden güncellenir. GitHub'a ulaşılamazsa
+     assets/surumler.json yedeği (arac/surum-yedek.py ile yenilenir), o da yoksa aşağıdaki sabitler kullanılır;
+     not bulunamazsa "Neler yeni?" bölümü gizli kalır. */
   var SURUM = '0.2.10';
   var BOYUT = '163 MB';
   var DEPO = 'https://github.com/nevkop/bilmat-surumler/releases';
-  var API = 'https://api.github.com/repos/nevkop/bilmat-surumler/releases/latest';
+  var API = 'https://api.github.com/repos/nevkop/bilmat-surumler/releases?per_page=8';
+  var YEDEK = 'assets/surumler.json';
+  var GOSTERILEN = 4; // "Neler yeni?" bölümündeki sürüm sayısı
 
   var $ = function (s, k) { return (k || document).querySelector(s); };
   var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+  var surumBicimi = /^\d+(\.\d+)+$/;
 
   function surumYaz(surum, boyut, dosya) {
     $$('[data-surum]').forEach(function (e) { e.textContent = surum; });
@@ -20,26 +25,117 @@
   }
   surumYaz(SURUM, BOYUT, DEPO + '/download/v' + SURUM + '/BILMAT-Kurulum-' + SURUM + '.exe');
 
-  function surumIsle(d) {
-    var exe = (d.assets || []).filter(function (a) { return /^BILMAT-Kurulum-[\d.]+\.exe$/.test(a.name); })[0];
-    var surum = String(d.tag_name || '').replace(/^v/, '');
-    if (!exe || !/^\d+(\.\d+)+$/.test(surum) || !/^https:\/\/github\.com\//.test(exe.browser_download_url)) return;
+  function sadelestir(d) {
+    if (!Array.isArray(d)) return [];
+    return d.filter(function (r) { return r && !r.draft && !r.prerelease && surumBicimi.test(String(r.tag_name || '').replace(/^v/, '')); })
+      .slice(0, 6)
+      .map(function (r) {
+        return {
+          tag_name: r.tag_name, published_at: r.published_at, body: String(r.body || '').slice(0, 20000),
+          assets: (r.assets || []).map(function (a) { return { name: a.name, size: a.size, browser_download_url: a.browser_download_url }; })
+        };
+      });
+  }
+
+  function indirmeIsle(r) {
+    var exe = (r.assets || []).filter(function (a) { return /^BILMAT-Kurulum-[\d.]+\.exe$/.test(a.name); })[0];
+    var surum = String(r.tag_name || '').replace(/^v/, '');
+    if (!exe || !/^https:\/\/github\.com\//.test(exe.browser_download_url)) return;
     surumYaz(surum, Math.round(exe.size / 1048576) + ' MB', exe.browser_download_url);
   }
+
+  /* Sürüm notu: "## Yeni / İyileştirme / Düzeltme" başlıkları ve "- " maddeleri; **kalın** desteklenir.
+     Metin hiçbir zaman HTML olarak yorumlanmaz (textContent). */
+  function notCoz(metin) {
+    var gruplar = [], g = null;
+    String(metin || '').split(/\r?\n/).forEach(function (satir) {
+      var m = satir.match(/^#{1,4}\s+(.+)/);
+      if (m) { g = { baslik: m[1].trim(), maddeler: [] }; gruplar.push(g); return; }
+      m = satir.match(/^\s*[-*]\s+(.+)/);
+      if (m && g) g.maddeler.push(m[1].trim());
+    });
+    return gruplar.filter(function (x) { return x.maddeler.length; });
+  }
+  function yaziEkle(el, metin) {
+    metin.split(/(\*\*[^*]+\*\*)/).forEach(function (p) {
+      if (!p) return;
+      if (/^\*\*[^*]+\*\*$/.test(p)) { var b = document.createElement('strong'); b.textContent = p.slice(2, -2); el.appendChild(b); }
+      else el.appendChild(document.createTextNode(p));
+    });
+  }
+  function ogeYap(etiket, sinif, metin) {
+    var e = document.createElement(etiket);
+    if (sinif) e.className = sinif;
+    if (metin != null) e.textContent = metin;
+    return e;
+  }
+  function tur(baslik) {
+    var k = baslik.toLocaleLowerCase('tr');
+    return k.indexOf('yeni') === 0 ? 'yeni' : k.indexOf('iyile') === 0 ? 'iyilestirme' : k.indexOf('düzel') === 0 ? 'duzeltme' : 'diger';
+  }
+  function yenilikCiz(liste) {
+    var kutu = $('[data-yenilik-liste]'), bolum = $('[data-yenilikler]');
+    if (!kutu || !bolum) return;
+    var parca = document.createDocumentFragment(), adet = 0;
+    liste.slice(0, GOSTERILEN).forEach(function (r, i) {
+      var gruplar = notCoz(r.body);
+      if (!gruplar.length) return;
+      var surum = String(r.tag_name).replace(/^v/, '');
+      var d = ogeYap('details', 'surum');
+      if (adet === 0) d.open = true;
+      var s = ogeYap('summary');
+      var sol = ogeYap('span', 'surum-no', 'Sürüm ' + surum);
+      if (i === 0) sol.appendChild(ogeYap('span', 'surum-rozet', 'Son sürüm'));
+      s.appendChild(sol);
+      var t = new Date(r.published_at);
+      if (!isNaN(t)) s.appendChild(ogeYap('span', 'surum-tarih', t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })));
+      d.appendChild(s);
+      var govde = ogeYap('div', 'surum-govde');
+      gruplar.forEach(function (g) {
+        var grup = ogeYap('div', 'surum-grup');
+        var et = ogeYap('p', 'surum-etiket', g.baslik); et.setAttribute('data-tur', tur(g.baslik));
+        grup.appendChild(et);
+        var ul = ogeYap('ul');
+        g.maddeler.forEach(function (m) { var li = ogeYap('li'); yaziEkle(li, m); ul.appendChild(li); });
+        grup.appendChild(ul);
+        govde.appendChild(grup);
+      });
+      d.appendChild(govde);
+      parca.appendChild(d);
+      adet++;
+    });
+    if (!adet) return;
+    kutu.textContent = '';
+    kutu.appendChild(parca);
+    bolum.hidden = false;
+  }
+
+  function surumlerIsle(liste) {
+    if (!liste.length) return false;
+    indirmeIsle(liste[0]);
+    yenilikCiz(liste);
+    return true;
+  }
+  function yedektenOku() {
+    if (!window.fetch) return;
+    fetch(YEDEK, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { surumlerIsle(sadelestir(d)); })['catch'](function () {});
+  }
   try {
-    var onbellek = JSON.parse(sessionStorage.getItem('bilmat-surum') || 'null');
-    if (onbellek) surumIsle(onbellek);
+    var onbellek = sadelestir(JSON.parse(sessionStorage.getItem('bilmat-surumler') || 'null'));
+    if (onbellek.length) surumlerIsle(onbellek);
     else if (window.fetch) {
       fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
-          if (!d) return;
-          var az = { tag_name: d.tag_name, assets: (d.assets || []).map(function (a) { return { name: a.name, size: a.size, browser_download_url: a.browser_download_url }; }) };
-          try { sessionStorage.setItem('bilmat-surum', JSON.stringify(az)); } catch (e) {}
-          surumIsle(az);
-        })['catch'](function () {});
+          var liste = sadelestir(d);
+          if (!liste.length) { yedektenOku(); return; }
+          try { sessionStorage.setItem('bilmat-surumler', JSON.stringify(liste)); } catch (e) {}
+          surumlerIsle(liste);
+        })['catch'](yedektenOku);
     }
-  } catch (e) {}
+  } catch (e) { yedektenOku(); }
   $$('[data-yil]').forEach(function (e) { e.textContent = String(Math.max(2026, new Date().getFullYear())); });
 
   /* Telefon / tablet: kurulum dosyası yerine bağlantıyı kopyalama notu */

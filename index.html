@@ -41,6 +41,7 @@
       <a href="#videolar" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-white hover:text-[#0F172A]">Videolar</a>
       <a href="#kurulum" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-white hover:text-[#0F172A]">Kurulum</a>
       <a href="#kilavuz" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-white hover:text-[#0F172A]">Kılavuz</a>
+      <a href="#yenilikler" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-white hover:text-[#0F172A]">Yenilikler</a>
       <a href="#sss" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-white hover:text-[#0F172A]">SSS</a>
     </div>
     <div class="flex items-center gap-2">
@@ -60,6 +61,7 @@
       <a href="#videolar" class="rounded-lg px-3 py-3 font-medium text-[#0F172A] hover:bg-slate-50">Videolar</a>
       <a href="#kurulum" class="rounded-lg px-3 py-3 font-medium text-[#0F172A] hover:bg-slate-50">Kurulum</a>
       <a href="#kilavuz" class="rounded-lg px-3 py-3 font-medium text-[#0F172A] hover:bg-slate-50">Kullanım kılavuzu</a>
+      <a href="#yenilikler" class="rounded-lg px-3 py-3 font-medium text-[#0F172A] hover:bg-slate-50">Neler yeni?</a>
       <a href="#sss" class="rounded-lg px-3 py-3 font-medium text-[#0F172A] hover:bg-slate-50">Sıkça Sorulan Sorular</a>
       <a href="#iletisim" class="rounded-lg px-3 py-3 font-medium text-[#0F172A] hover:bg-slate-50">İletişim</a>
     </div>
@@ -437,6 +439,19 @@
   </div>
 </section>
 
+<!-- ============ NELER YENİ (sürüm notları; main.js GitHub'dan doldurur) ============ -->
+<section id="yenilikler" data-yenilikler hidden class="scroll-mt-20 pt-16 sm:pt-24">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-bold uppercase tracking-[0.14em] text-violet-700">Değişiklik günlüğü</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">Neler yeni?</h2>
+      <p class="mt-3 text-slate-600">BİLMAT sık sık güncellenir; kurulu program yeni sürümü kendisi bulur. Son sürümlerde gelenler:</p>
+    </div>
+    <div data-yenilik-liste class="mt-10 space-y-3"></div>
+    <p class="mt-6 text-center text-sm"><a href="https://github.com/nevkop/bilmat-surumler/releases" target="_blank" rel="noopener" class="font-medium text-indigo-700 underline-offset-4 hover:underline">Bütün sürümler ve notları</a></p>
+  </div>
+</section>
+
 <!-- ============ SSS ============ -->
 <section id="sss" class="scroll-mt-20 py-16 sm:py-24">
   <div class="mx-auto max-w-3xl px-4 sm:px-6">
@@ -459,7 +474,7 @@
       </details>
       <details class="sss">
         <summary>Program nasıl güncelleniyor?</summary>
-        <div>Kurulu program yeni sürüm çıktığında bunu kendisi bulur ve size haber verir; yeniden kurulum gerekmez. Verileriniz ve projeleriniz güncellemeden etkilenmez. Sürüm notlarına <a href="https://github.com/nevkop/bilmat-surumler/releases" target="_blank" rel="noopener" class="font-medium text-indigo-700 underline underline-offset-4">sürümler sayfasından</a> bakabilirsiniz.</div>
+        <div>Kurulu program yeni sürüm çıktığında bunu kendisi bulur ve size haber verir; yeniden kurulum gerekmez. Verileriniz ve projeleriniz güncellemeden etkilenmez. Son sürümlerde gelenleri yukarıdaki <a href="#yenilikler" class="font-medium text-indigo-700 underline underline-offset-4">Neler yeni?</a> bölümünde, bütün notları <a href="https://github.com/nevkop/bilmat-surumler/releases" target="_blank" rel="noopener" class="font-medium text-indigo-700 underline underline-offset-4">sürümler sayfasında</a> bulabilirsiniz.</div>
       </details>
       <details class="sss">
         <summary>Hangi bilgisayarlarda çalışır?</summary>

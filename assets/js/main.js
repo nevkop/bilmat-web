@@ -2,18 +2,44 @@
 (function () {
   'use strict';
 
-  /* ---- Sürüm bilgisi: yeni sürümde yalnız burayı değiştirin ---- */
+  /* ---- Sürüm bilgisi ----
+     Sayfa açılınca son sürüm GitHub'dan (nevkop/bilmat-surumler, "Latest") okunur.
+     Okunamazsa (internet yok / GitHub sınırı) aşağıdaki yedek değerler kalır. */
   var SURUM = '0.2.10';
   var BOYUT = '163 MB';
   var DEPO = 'https://github.com/nevkop/bilmat-surumler/releases';
-  var DOSYA = DEPO + '/download/v' + SURUM + '/BILMAT-Kurulum-' + SURUM + '.exe';
+  var API = 'https://api.github.com/repos/nevkop/bilmat-surumler/releases/latest';
 
   var $ = function (s, k) { return (k || document).querySelector(s); };
   var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
 
-  $$('[data-surum]').forEach(function (e) { e.textContent = SURUM; });
-  $$('[data-boyut]').forEach(function (e) { e.textContent = BOYUT; });
-  $$('[data-indir-dosya]').forEach(function (a) { a.href = DOSYA; });
+  function surumYaz(surum, boyut, dosya) {
+    $$('[data-surum]').forEach(function (e) { e.textContent = surum; });
+    $$('[data-boyut]').forEach(function (e) { e.textContent = boyut; });
+    $$('[data-indir-dosya]').forEach(function (a) { a.href = dosya; });
+  }
+  surumYaz(SURUM, BOYUT, DEPO + '/download/v' + SURUM + '/BILMAT-Kurulum-' + SURUM + '.exe');
+
+  function surumIsle(d) {
+    var exe = (d.assets || []).filter(function (a) { return /^BILMAT-Kurulum-[\d.]+\.exe$/.test(a.name); })[0];
+    var surum = String(d.tag_name || '').replace(/^v/, '');
+    if (!exe || !/^\d+(\.\d+)+$/.test(surum) || !/^https:\/\/github\.com\//.test(exe.browser_download_url)) return;
+    surumYaz(surum, Math.round(exe.size / 1048576) + ' MB', exe.browser_download_url);
+  }
+  try {
+    var onbellek = JSON.parse(sessionStorage.getItem('bilmat-surum') || 'null');
+    if (onbellek) surumIsle(onbellek);
+    else if (window.fetch) {
+      fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          var az = { tag_name: d.tag_name, assets: (d.assets || []).map(function (a) { return { name: a.name, size: a.size, browser_download_url: a.browser_download_url }; }) };
+          try { sessionStorage.setItem('bilmat-surum', JSON.stringify(az)); } catch (e) {}
+          surumIsle(az);
+        })['catch'](function () {});
+    }
+  } catch (e) {}
   $$('[data-yil]').forEach(function (e) { e.textContent = String(Math.max(2026, new Date().getFullYear())); });
 
   /* Telefon / tablet: kurulum dosyası yerine bağlantıyı kopyalama notu */
@@ -136,14 +162,19 @@
   $('[data-kapat]', lb).addEventListener('click', function () { pencereKapat(lb); });
 
   /* ---- Video ---- */
-  var vp = $('#video-pencere'), video = $('#video');
+  var vp = $('#video-pencere'), video = $('#video'), vBaslik = $('#video-baslik');
   function videoKapat() { video.pause(); pencereKapat(vp); }
+  function videoAc(src, baslik) {
+    if (video.getAttribute('src') !== src) { video.src = src; }
+    vBaslik.textContent = baslik || '';
+    pencereAc(vp);
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
+  }
   $$('[data-video-ac]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!video.getAttribute('src')) { video.src = video.getAttribute('data-src'); }
-      pencereAc(vp);
-      var p = video.play(); if (p && p.catch) p.catch(function () {});
-    });
+    b.addEventListener('click', function () { videoAc(video.getAttribute('data-src'), 'Bir dakikada BİLMAT'); });
+  });
+  $$('[data-video]').forEach(function (b) {
+    b.addEventListener('click', function () { videoAc(b.getAttribute('data-video'), b.getAttribute('data-baslik')); });
   });
   vp.addEventListener('click', function (e) { if (e.target === vp) videoKapat(); });
   $('[data-kapat]', vp).addEventListener('click', videoKapat);

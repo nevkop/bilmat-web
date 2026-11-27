@@ -10,10 +10,11 @@ bilmat-web/
 ├─ .nojekyll                  GitHub Pages dosyaları olduğu gibi yayınlasın
 ├─ assets/
 │  ├─ css/site.css            Tailwind'den üretilmiş CSS (elle düzenlemeyin)
-│  ├─ js/main.js              Menü, sekmeler, büyütme, video, kopyala; SÜRÜM bilgisi burada
+│  ├─ js/main.js              Menü, sekmeler, büyütme, video, kopyala; son sürümü GitHub'dan okur
 │  ├─ img/                    Logo, simge, paylaşım görseli (paylasim.jpg)
 │  │  └─ ekranlar/            Program ekran görüntüleri (sahte isimli demo veriden)
-│  └─ video/bilmat-tanitim.mp4  Tanıtım videosu (51 sn, 21 MB; yalnız oynatınca yüklenir)
+│  ├─ img/kapak/              Video kapak görselleri
+│  └─ video/                  Tanıtım videoları (yalnız oynatınca yüklenir; her biri 100 MB GitHub sınırının altında)
 └─ arac/                      Yalnız geliştirme içindir (yayına gerekmez)
    ├─ tailwind-girdi.css      Özel bileşen stilleri (sekme, SSS, ekran kartı…)
    └─ css-uret.cjs            site.css'i yeniden üretir
@@ -31,8 +32,7 @@ Tarayıcıda `http://localhost:8765` adresini açın. (index.html'e çift tıkla
 
 ## Yeni sürüm çıkınca
 
-1. `assets/js/main.js` başındaki `SURUM` ve `BOYUT` değerlerini değiştirin (indirme bağlantısı kendiliğinden oluşur).
-2. `index.html` içindeki `0.2.10` yazılarını da değiştirin (JavaScript kapalı tarayıcılar için).
+Bir şey yapmanız gerekmez. Sayfa her açılışta `nevkop/bilmat-surumler` deposundaki **Latest** sürümü GitHub'dan okur; sürüm numarası, dosya boyutu ve indirme bağlantısı kendiliğinden güncellenir. GitHub'a ulaşılamazsa `assets/js/main.js` başındaki yedek değerler (`SURUM`, `BOYUT`) gösterilir; arada bir bunları da güncellemek iyi olur.
 
 ## Tasarımı değiştirdikten sonra CSS'i yeniden üretme
 

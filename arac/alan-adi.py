@@ -1,7 +1,8 @@
 """BİLMAT web — sitenin adresini (alan adını) değiştirir.
 
 Sayfadaki bütün bağlantılar görelidir; yalnız paylaşım önizlemesi (WhatsApp vb.) için gereken
-üç satır tam adres içerir: canonical, og:url, og:image. Bu betik onları yeni adrese çevirir.
+satırlar tam adres içerir: canonical, og:url, og:image. Bu betik index.html, dene.html ve klasik.html'de
+onları yeni adrese çevirir.
 
     python arac\\alan-adi.py https://www.ornek.com.tr/
 
@@ -24,6 +25,11 @@ eski = m.group(1)
 if eski == yeni:
     sys.exit('Adres zaten ' + yeni)
 
-adet = html.count(eski)
-sayfa.write_bytes(html.replace(eski, yeni).encode('utf-8'))
-print(f'{eski}  ->  {yeni}  ({adet} yer değişti)')
+for ad in ('index.html', 'dene.html', 'klasik.html'):
+    p = sayfa.parent / ad
+    if not p.exists():
+        continue
+    h = p.read_bytes().decode('utf-8')
+    adet = h.count(eski)
+    p.write_bytes(h.replace(eski, yeni).encode('utf-8'))
+    print(f'{ad}: {eski}  ->  {yeni}  ({adet} yer değişti)')

@@ -98,3 +98,15 @@ Eski `nevkop.github.io/bilmat-web/` adresi GitHub tarafından yeni adrese kendil
 
 - Ekran görüntüleri sahte isimli demo veritabanının kopyasından alındı; gerçek öğretmen/okul adı yoktur.
 - Kurulum dosyası bağlantısı: `github.com/nevkop/bilmat-surumler` sürüm sayfası.
+
+## 3D site (2026-11-29'dan beri ana sayfa)
+
+- `index.html` — 3D tanıtım (kaydırdıkça ilerleyen Three.js sahnesi), `dene.html` — etkileşimli öğretici "Dene",
+  `klasik.html` — eski sayfa (Sade görünüm / Klasik sayfa bağlantıları; arama motorlarına kapalı).
+- Elle yazılmış CSS: `assets/css/deneyim.css`, `assets/css/dene.css` (Tailwind gerekmez). `site.css` yalnız klasik sayfa için.
+- Kaynak: `arac/3d/*.js`; derleme: `node aracd-derle.mjs` (ders-dagitim'deki rolldown ile küçültür, `assets/js/3d/` üretir,
+  sayfalardaki `?v=` özetlerini yeniler). Three.js r187 `arac/vendor/three/` (npm resmî paketi, MIT); CDN yok.
+- Sürüm / indirme / "Neler yeni?" yine `assets/js/main.js` ile otomatik.
+- Eski sitenin yedeği: etiket `eski-site-2026-11-29` ve dal `eski-site`. Geri dönmek gerekirse:
+  `git checkout eski-site-2026-11-29 -- index.html` yerine en kolayı `klasik.html`'i `index.html` olarak geri adlandırmaktır.
+

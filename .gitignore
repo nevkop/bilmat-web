@@ -1,0 +1,7 @@
+*.db
+*.pem
+.verify/
+verilen-lisanslar*.csv
+node_modules/
+threejsbaziayarlar.md
+_gelistirme/

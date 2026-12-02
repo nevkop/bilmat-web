@@ -196,7 +196,7 @@
         <p class="adim-no">6 · Çözüm</p>
         <h2>Önce düzen, sonra mazeret, en son tercih</h2>
         <p>Kesinler hiç çiğnenmez; idarenin kabul ettiği mazeretler karşılanır, kişisel tercihler önem sırasıyla gelir. Öğretmen pencereleri (boş saatler) toplanır, isteyene boş gün verilir.</p>
-        <p>Karşılanamayan bir istek için program tahmin yürütmez: isteğin hangi kurallarla çakıştığını gösterir ya da isteği zorlarsanız hangi derslerin yer değiştireceğini önce / sonra olarak önünüze koyar.</p>
+        <p>Karşılanamayan bir istek için program tahmin yürütmez: isteğin hangi kurallarla çakıştığını gösterir ya da isteği zorlarsanız hangi derslerin yer değiştireceğini önce / sonra olarak önünüze koyar. Pürüz Dağılımı da kalan pürüzün nereden geldiğini yüzdeyle gösterir.</p>
         <img class="sade-gorsel" src="assets/img/ekranlar/neden.webp" loading="lazy" width="1584" height="961" alt="Öğretmen istek raporu ve Neden açıklamaları">
       </div>
     </div>
@@ -232,7 +232,7 @@
       <article class="cam-kart ozellik" data-goster data-isik>
         <span class="simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg></span>
         <h3>4 kademeli önem ve “Neden?” raporu</h3>
-        <p>Kesin kurallar asla çiğnenmez, ötekiler sırayla karşılanır. Karşılanamayan bir istek olursa program hangi kuralla çatıştığını gerekçesiyle yazar.</p>
+        <p>Kesin kurallar asla çiğnenmez, ötekiler sırayla karşılanır. Karşılanamayan bir istek olursa program hangi kuralla çatıştığını gerekçesiyle yazar; program hiç bulunamazsa “kesin çelişen” ile “muhtemelen ilgili” kuralları ayrı gösterir.</p>
       </article>
       <article class="cam-kart ozellik" data-goster data-isik>
         <span class="simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg></span>
@@ -276,6 +276,30 @@
 
     <div class="ekran-satir ters" data-goster>
       <div class="ekran-metin">
+        <p class="adim-no">Dağıtım ekranı · 0.3.1</p>
+        <h3>Her şey tek bakışta, dönüş tek tıkta</h3>
+        <p>Üstteki sabit şeritte ön kontrol, süre ve düğmeler hep görünür. Beş kart pencere, gün, gün sınırı, kısa gün ve karşılanan isteği önceki programla karşılaştırır; ayrıntılar üç sekmede: Genel Bakış, Pencere ve Sıkışıklık, Öğretmen İstek Raporu.</p>
+        <p class="kucuk-not">Yeni program beğenilmezse “Öncekine dön” eskisini yeniden etkin yapar; yenisi silinmez.</p>
+      </div>
+      <button type="button" class="ekran-cerceve" data-egim data-buyut="assets/img/ekranlar/dagitim.webp" data-baslik="Dağıtım ekranı: sabit üst şerit, beş karşılaştırma kartı ve üç sekme">
+        <img src="assets/img/ekranlar/dagitim.webp" loading="lazy" width="1584" height="961" alt="Dağıtım ekranı: ön kontrol ve düğmelerin bulunduğu sabit üst şerit, iyileşme grafiği, beş karşılaştırma kartı">
+      </button>
+    </div>
+
+    <div class="ekran-satir" data-goster>
+      <div class="ekran-metin">
+        <p class="adim-no">Pürüz Dağılımı</p>
+        <h3>Kalan pürüz nereden geliyor?</h3>
+        <p>Dağıtım bitince programın puanı kalemlere ayrılır: okula gelinen günler, öğretmen pencereleri, saat istekleri, 1–2 dersli günler… Her kalemin payı yüzde olarak görünür; yanında en çok pürüz kalan öğretmenler listelenir.</p>
+        <p class="kucuk-not">Yüzdeler çözücünün kendi hesabından gelir; toplamı programın puanına eşittir.</p>
+      </div>
+      <button type="button" class="ekran-cerceve" data-egim data-buyut="assets/img/ekranlar/puruz.webp" data-baslik="Pürüz Dağılımı: programın puanı kalemlere ayrılmış hâlde">
+        <img src="assets/img/ekranlar/puruz.webp" loading="lazy" width="1584" height="961" alt="Pürüz Dağılımı: pürüzün kalemlere göre yüzdesi ve en çok pürüz kalan öğretmenler">
+      </button>
+    </div>
+
+    <div class="ekran-satir ters" data-goster>
+      <div class="ekran-metin">
         <p class="adim-no">Genel Bakış</p>
         <h3>Bugün okulda neler oluyor?</h3>
         <p>Açılışta günün akışı görünür: şu an kaçıncı ders, kaç sınıf ve öğretmen derste, hangi saatte ders görevlisi eksik.</p>
@@ -312,6 +336,7 @@
         <p class="adim-no">“Neden?” raporu</p>
         <h3>Gerekçesiyle açıklama</h3>
         <p>Öğretmen istek raporu hangi isteğin neden karşılanamadığını yazar; “Neden?” düğmesi çatışan kesin kuralları tek tek gösterir.</p>
+        <p class="kucuk-not">Program bulunamazsa “Neden olmadı?” iki liste verir: <b>kesin çelişen</b> kurallar (biri kaldırılınca program bulunuyor) ve süre yetmediği için kesinleşmeyen, <b>muhtemelen ilgili</b> olanlar.</p>
       </div>
       <button type="button" class="ekran-cerceve" data-egim data-buyut="assets/img/ekranlar/neden.webp" data-baslik="Öğretmen istek raporu ve “Neden?” açıklamaları">
         <img src="assets/img/ekranlar/neden.webp" loading="lazy" width="1584" height="961" alt="Öğretmen istek raporu: karşılanmayan istekler ve Neden açıklamaları">
